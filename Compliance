@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Monitoring Compliance Guide</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for professional, modern look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f9;
+        }
+        .step-header {
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .step-header:hover {
+            opacity: 0.9;
+        }
+        .step-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+        }
+        .step-content.active {
+            /* Set a height that is guaranteed to contain the content */
+            max-height: 500px;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .text-critical {
+            color: #ef4444; /* Tailwind red-500 */
+        }
+        .text-action {
+            color: #f97316; /* Tailwind orange-500 */
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-2xl p-6 md:p-10">
+        <!-- Header Section -->
+        <header class="mb-8 border-b-4 border-indigo-600 pb-4">
+            <h1 class="text-4xl font-extrabold text-gray-800">Compliance Workflow</h1>
+            <p class="mt-2 text-xl text-gray-500">
+                Temperature Monitoring & Calibration Protocol
+            </p>
+        </header>
+
+        <!-- Interactive Steps Container -->
+        <div id="compliance-guide">
+
+            <!-- Step 1: Placement & Daily Monitoring (Purple) -->
+            <div class="step-card mb-4 rounded-lg overflow-hidden shadow-lg border-t-4 border-purple-500">
+                <div class="step-header bg-purple-100 p-5 flex justify-between items-center" data-step="1">
+                    <h2 class="text-xl font-bold text-purple-800 flex items-center">
+                        <span class="text-3xl mr-3">🟣</span> 1. Placement & Daily Monitoring
+                    </h2>
+                    <span class="toggle-icon text-purple-800 text-2xl">+</span>
+                </div>
+                <div class="step-content bg-white p-5 text-gray-700 border-l-4 border-purple-500">
+                    <ul class="space-y-3">
+                        <li><strong>Deployment:</strong> 1 unit per Upright Chiller/Freezer/Coldroom, each with a unique ID.</li>
+                        <li><strong>Recording Frequency:</strong> Data Logger records temperature every <strong class="text-purple-600">15 minutes</strong>.</li>
+                        <li><strong>QC Check:</strong> Verify daily readings at <strong class="text-purple-600">8:30 AM</strong> to ensure temperatures are within set limits.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Step 2: Action for Out-of-Range (Orange) -->
+            <div class="step-card mb-4 rounded-lg overflow-hidden shadow-lg border-t-4 border-orange-500">
+                <div class="step-header bg-orange-100 p-5 flex justify-between items-center" data-step="2">
+                    <h2 class="text-xl font-bold text-orange-800 flex items-center">
+                        <span class="text-3xl mr-3">🟠</span> 2. Action for Out-of-Range (ALERT)
+                    </h2>
+                    <span class="toggle-icon text-orange-800 text-2xl">+</span>
+                </div>
+                <div class="step-content bg-white p-5 text-gray-700 border-l-4 border-orange-500">
+                    <p class="mb-3">If the temperature <strong class="text-critical">exceeds the critical limit</strong>, follow this immediate action plan:</p>
+                    <div class="p-4 bg-red-50 rounded-lg border border-red-200">
+                        <strong class="text-action flex items-center">
+                            <span class="text-2xl mr-2">⚠️</span> Immediate Action:
+                        </strong>
+                        <p class="ml-8 mt-1">Inform **Maintenance Department / Contractor** for corrective action.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Internal Calibration Process (Green) -->
+            <div class="step-card mb-4 rounded-lg overflow-hidden shadow-lg border-t-4 border-green-500">
+                <div class="step-header bg-green-100 p-5 flex justify-between items-center" data-step="3">
+                    <h2 class="text-xl font-bold text-green-800 flex items-center">
+                        <span class="text-3xl mr-3">🟢</span> 3. Internal Calibration (DeltaTrak)
+                    </h2>
+                    <span class="toggle-icon text-green-800 text-2xl">+</span>
+                </div>
+                <div class="step-content bg-white p-5 text-gray-700 border-l-4 border-green-500">
+                    <ul class="space-y-4">
+                        <li><strong>Frequency:</strong> Performed <strong class="text-green-600">twice a year</strong>.</li>
+                        <li><strong>Reference:</strong> Use a **Master Logger** as the reference standard.</li>
+                        <li><strong>Procedure:</strong> Place Master Logger inside equipment for **2 hours**.</li>
+                        <li><strong>Acceptable Difference:</strong> The difference must be within <strong class="text-green-600">$\pm 1^{\circ}C$</strong>.</li>
+                    </ul>
+                    <p class="mt-4 text-sm text-gray-500 italic">
+                        Record calibration data in the FCK-18 Reload Kalibrasi Dalaman Data Logger form.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 4: Handling Major Deviations (Red) -->
+            <div class="step-card mb-4 rounded-lg overflow-hidden shadow-lg border-t-4 border-red-500">
+                <div class="step-header bg-red-100 p-5 flex justify-between items-center" data-step="4">
+                    <h2 class="text-xl font-bold text-red-800 flex items-center">
+                        <span class="text-3xl mr-3">🔴</span> 4. Handling Major Deviations
+                    </h2>
+                    <span class="toggle-icon text-red-800 text-2xl">+</span>
+                </div>
+                <div class="step-content bg-white p-5 text-gray-700 border-l-4 border-red-500">
+                    <p class="mb-3">If significant temperature deviation is observed:</p>
+                    <ol class="list-decimal list-inside space-y-3 pl-4">
+                        <li>
+                            <strong class="text-red-600">Immediate Action:</strong> Repair or replace the equipment.
+                        </li>
+                        <li>
+                            <strong class="text-red-600">Re-verification:</strong> Readings must be recorded <strong class="font-semibold">again after repair</strong> to verify function.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Step 5: Annual External Calibration (Blue) -->
+            <div class="step-card mb-4 rounded-lg overflow-hidden shadow-lg border-t-4 border-blue-500">
+                <div class="step-header bg-blue-100 p-5 flex justify-between items-center" data-step="5">
+                    <h2 class="text-xl font-bold text-blue-800 flex items-center">
+                        <span class="text-3xl mr-3">🔵</span> 5. Annual External Calibration
+                    </h2>
+                    <span class="toggle-icon text-blue-800 text-2xl">+</span>
+                </div>
+                <div class="step-content bg-white p-5 text-gray-700 border-l-4 border-blue-500">
+                    <p class="mb-3">Arrange annual calibration with the supplier.</p>
+                    <div class="p-4 bg-blue-50 rounded-lg border border-blue-200 mb-4">
+                        <p class="font-semibold">Contact PIC: <strong class="text-blue-600">012-954 6366</strong></p>
+                    </div>
+                    <p class="font-semibold mb-2">Required Records:</p>
+                    <ul class="list-disc list-inside space-y-1 pl-4">
+                        <li>ID: Equipment identity</li>
+                        <li>Date: Calibration date</li>
+                        <li>Expiry: Expiry date</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Step 6: Additional Notes (Teal) -->
+            <div class="step-card rounded-lg overflow-hidden shadow-lg border-t-4 border-teal-500">
+                <div class="step-header bg-teal-100 p-5 flex justify-between items-center" data-step="6">
+                    <h2 class="text-xl font-bold text-teal-800 flex items-center">
+                        <span class="text-3xl mr-3">🟢</span> 6. Additional Notes & Traceability
+                    </h2>
+                    <span class="toggle-icon text-teal-800 text-2xl">+</span>
+                </div>
+                <div class="step-content bg-white p-5 text-gray-700 border-l-4 border-teal-500">
+                    <ul class="space-y-3">
+                        <li>QC to call **TESTO supplier** annually for off-site calibration support.</li>
+                        <li>Tag calibrated equipment <strong class="text-teal-600">clearly for traceability</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+        <!-- Footer -->
+        <footer class="mt-8 pt-4 border-t border-gray-200 text-center text-sm text-gray-500">
+            Click on any step to expand and view the detailed procedure.
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const stepHeaders = document.querySelectorAll('.step-header');
+
+            stepHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const icon = header.querySelector('.toggle-icon');
+                    const isOpening = !content.classList.contains('active');
+
+                    // Close all other steps
+                    document.querySelectorAll('.step-content.active').forEach(openContent => {
+                        openContent.classList.remove('active');
+                        openContent.previousElementSibling.querySelector('.toggle-icon').textContent = '+';
+                    });
+
+                    // Open the clicked step if it was closed
+                    if (isOpening) {
+                        content.classList.add('active');
+                        icon.textContent = '−'; // Use minus sign for open state
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
